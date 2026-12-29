@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "know2": {
+      "type": "http",
+      "url": "https://api.know2.co/mcp"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "know2",
+  "version": "0.1.0",
+  "description": "Research companies with Know2's research agent and cite evidence from filings, earnings calls and your own files.",
+  "author": {
+    "name": "Know2",
+    "url": "https://www.know2.co"
+  },
+  "homepage": "https://www.know2.co/helpcenter/agent-connect",
+  "license": "MIT",
+  "keywords": [
+    "investment research",
+    "equity research",
+    "filings",
+    "evidence",
+    "know2"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Know2",
+    "shortDescription": "Investment research with evidence",
+    "longDescription": "Plan a research report with Know2: Know2's research agent reads filings, earnings calls, announcements and your own files block by block and writes draft cards backed by evidence. You rewrite the cards citing the evidence and stitch them into a report. Know2 shares research and quoted passages, never whole documents.",
+    "developerName": "Know2",
+    "category": "Research",
+    "websiteURL": "https://www.know2.co",
+    "defaultPrompt": [
+      "Start a Know2 project on Micron and research how much HBM adds to its earnings",
+      "Read my Know2 project and rewrite the valuation card citing the evidence",
+      "Add this interview to my Know2 project and search it for gross margin"
+    ],
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "privacyPolicyURL": "https://www.know2.co/privacy",
+    "termsOfServiceURL": "https://www.know2.co/terms",
+    "brandColor": "#2D6BD0"
+  }
+}

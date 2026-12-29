@@ -1,0 +1,18 @@
+{
+  "name": "know2",
+  "owner": {
+    "name": "Know2",
+    "url": "https://www.know2.co"
+  },
+  "metadata": {
+    "description": "Know2 for Claude Code: investment research with evidence."
+  },
+  "plugins": [
+    {
+      "name": "know2",
+      "source": "./plugins/know2",
+      "description": "Research companies with Know2's research agent and cite evidence from filings, calls and your own files.",
+      "category": "productivity"
+    }
+  ]
+}

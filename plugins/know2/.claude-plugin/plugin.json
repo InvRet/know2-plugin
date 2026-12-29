@@ -1,0 +1,20 @@
+{
+  "name": "know2",
+  "version": "0.1.0",
+  "description": "Research companies with Know2's research agent and cite evidence from filings, earnings calls and your own files.",
+  "author": {
+    "name": "Know2",
+    "url": "https://www.know2.co"
+  },
+  "homepage": "https://www.know2.co/helpcenter/agent-connect",
+  "license": "MIT",
+  "keywords": [
+    "investment research",
+    "equity research",
+    "filings",
+    "evidence",
+    "know2"
+  ],
+  "icon": "./assets/icon.png",
+  "privacyPolicyUrl": "https://www.know2.co/privacy"
+}
