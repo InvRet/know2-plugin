@@ -1,7 +1,7 @@
 {
   "name": "know2",
-  "version": "0.2.0",
-  "description": "Research companies with Know2's research agent and cite evidence from filings, earnings calls and your own files.",
+  "version": "0.3.0",
+  "description": "Know2 makes value investing easier by helping you understand the business behind a stock, with company filings and earnings calls updated daily and citations you can trace to the original passage.",
   "author": {
     "name": "Know2",
     "url": "https://www.know2.co"
@@ -9,6 +9,7 @@
   "homepage": "https://www.know2.co/helpcenter/agent-connect",
   "license": "MIT",
   "keywords": [
+    "value investing",
     "investment research",
     "equity research",
     "filings",
@@ -19,15 +20,15 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Know2",
-    "shortDescription": "Investment research with evidence",
-    "longDescription": "Research a company one question at a time. Review each draft card against original passages from filings, calls and your own files. Challenge a conclusion or add evidence, then decide what to carry forward into the report. Ask for Quick Research for an autonomous draft.",
+    "shortDescription": "Understand the business behind a stock",
+    "longDescription": "Know2 makes value investing easier by helping you understand the business behind a stock. Every day, Know2 brings together company filings, earnings calls, management interviews and research shared by other investors so you can trace a claim back to the original passage and do your own deep research.",
     "developerName": "Know2",
     "category": "Research",
     "websiteURL": "https://www.know2.co",
     "defaultPrompt": [
-      "Research Micron with Know2. Do HBM supply agreements protect margins in a downturn?",
-      "Read my Know2 project and rewrite the valuation card citing the evidence",
-      "Add this interview to my Know2 project and search it for gross margin"
+      "Use Know2 to explain how Costco makes money when it keeps prices so low.",
+      "Are Moutai distributors holding more inventory than a year ago? Show me the evidence in Know2.",
+      "I think AI will keep Micron’s profits growing. What in Know2 could prove me wrong?"
     ],
     "logo": "./assets/icon.png",
     "composerIcon": "./assets/icon.png",

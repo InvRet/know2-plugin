@@ -1,27 +1,43 @@
 # Know2 for Claude and Codex
 
-Research companies with [Know2](https://www.know2.co). Trace a claim back to the passage in a filing,
-earnings call or your own file, challenge the interpretation and decide what goes into the report.
-Know2 shares research and excerpts, never whole documents.
+[Know2](https://www.know2.co) makes value investing easier by helping you understand the business behind a stock.
 
-This repository is a plugin marketplace for **Claude Code** and **Codex**. The plugin adds the Know2 MCP server
+Every day, Know2 brings together company filings, earnings calls, management interviews and research shared by other investors
+so you can trace a claim back to the original passage and do your own deep research.
+
+## Just ask
+
+Mention Know2 in your question so Claude or Codex knows to look there.
+
+- “Use Know2 to explain how Costco makes money when it keeps prices so low.”
+- “Are Moutai distributors holding more inventory than a year ago? Show me the evidence in Know2.”
+- “I think AI will keep Micron’s profits growing. What in Know2 could prove me wrong?”
+
+Your own notes and files count too, including files shared in your research groups. You don’t need to set up a project.
+
+- “What do my notes and my group’s files in Know2 say about Moutai’s inventory? Where do they disagree?”
+- “Save this as a private note in Know2 and keep the sources.”
+
+## Deep research a company
+
+Tell Claude or Codex which company to research and what you want to find out. Unless you've already chosen a mode,
+you'll get two options.
+
+- **Guided Research** lets you check the evidence and calculations one section at a time. Challenge a claim,
+  add a file or flag what's still uncertain. Once you approve the conclusion, Know2 puts the sections
+  together and keeps the wording you approved.
+- **Quick Research** gives you a first draft to review all at once. Claude or Codex checks the research
+  and puts the report together for you.
+
+In both modes you control spending and decide whether to publish the report.
+
+## Connect Know2
+
+The plugin for **Claude Code** and **Codex** includes the Know2 MCP server
 (`https://api.know2.co/mcp`) and the `know2-research` skill.
+Know2 shares research and excerpts, never whole source documents.
 
-## Try a research question
-
-> Write a Know2 report on Micron. Do HBM supply agreements protect margins in a downturn?
-
-When you request a report, the agent offers two modes unless you have already chosen one.
-
-- **Guided Research** is recommended for investment decisions. Review each draft card, its evidence,
-  calculations and uncertainties. Challenge a claim or add a file, then decide what to carry forward.
-  After you confirm the overall conclusion, Know2 assembles the accepted cards without AI rewriting.
-- **Quick Research** is useful for initial screening. The agent reviews the cards and assembles
-  an edited first draft for you to review at the end.
-
-In both modes you control spending and publish the report yourself. The agent manages review pauses.
-
-## Claude Code
+### Claude Code
 
 ```
 /plugin marketplace add InvRet/know2-plugin
@@ -31,7 +47,7 @@ In both modes you control spending and publish the report yourself. The agent ma
 Then run `/mcp`, choose **know2** and sign in to Know2 in the browser that opens. Pick what Claude may do:
 read, write, and (optionally) spend knowledge beans with a daily limit.
 
-## Codex
+### Codex
 
 ```sh
 codex plugin marketplace add InvRet/know2-plugin
@@ -39,11 +55,11 @@ codex plugin add know2@know2
 codex mcp login know2
 ```
 
-## claude.ai and Claude Desktop
+### claude.ai and Claude Desktop
 
 Settings → Connectors → Add custom connector → `https://api.know2.co/mcp`, then **Connect** and sign in to Know2.
 
-## With a personal access token instead of signing in
+### With a personal access token instead of signing in
 
 Create a token in Know2 → Settings → API tokens (choose read / write / spend), then:
 
@@ -63,12 +79,15 @@ bearer_token_env_var = "KNOW2_API_TOKEN"
 
 | Area | Tools |
 |---|---|
-| Projects | `list_projects`, `get_project`, `create_project`, `set_research_memory`, `add_block` |
-| Research a block | `start_block_research`, `estimate_block_cost`, `get_block_sources`, `search_files`, `add_block_sources`, `remove_block_source`, `confirm_block_sources`, `get_block`, `finish_block` |
-| Evidence | `search_evidence`, `read_evidence`, `get_evidence` |
-| Cards and reports | `get_card`, `update_card`, `start_report_synthesis`, `get_synthesis_status`, `get_report` |
+| Companies | `search_companies`, `get_company` |
+| Find what’s in Know2 | `list_datasources`, `search_datasources` |
+| Notes, cards and reports | `search_research`, `get_card`, `get_report`, `create_card`, `update_card` |
+| Original passages | `search_evidence`, `read_evidence` |
+| Projects | `get_project`, `create_project`, `set_research_memory`, `add_block` |
 | Your own sources | `add_text_source`, `add_url_source`, `get_upload_link`, `get_source_status` |
-| Companies | `search_companies`, `get_company`, `whoami` |
+| Research a block | `estimate_block_cost`, `start_block_research`, `get_block_sources`, `confirm_block_sources`, `get_block`, `finish_block` |
+| Report | `start_report_synthesis`, `get_synthesis_status` |
+| Account | `whoami` |
 
 Research and report synthesis require spend permission. The agent checks the estimate for each block and
 asks before spending beyond the scope you authorized.

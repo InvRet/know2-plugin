@@ -1,6 +1,22 @@
 # Know2 for Claude
 
-Trace a claim about a public company back to the passage that supports it. Know2 connects Claude to company filings, earnings calls, announcements and your own research projects. The included `know2-research` skill helps Claude turn a question into a set of research notes and a report you can check, one citation at a time.
+[Know2](https://www.know2.co) makes value investing easier by helping you understand the business behind a stock.
+
+Every day, Know2 brings together company filings, earnings calls, management interviews and research shared by other investors
+so you can trace a claim back to the original passage and do your own deep research.
+
+## Just ask
+
+Mention Know2 in your question so Claude knows to look there.
+
+- “Use Know2 to explain how Costco makes money when it keeps prices so low.”
+- “Are Moutai distributors holding more inventory than a year ago? Show me the evidence in Know2.”
+- “I think AI will keep Micron’s profits growing. What in Know2 could prove me wrong?”
+
+Your own notes and files count too, including files shared in your research groups. You don’t need to set up a project.
+
+- “What do my notes and my group’s files in Know2 say about Moutai’s inventory? Where do they disagree?”
+- “Save this as a private note in Know2 and keep the sources.”
 
 ## Connect your account
 
@@ -16,15 +32,9 @@ If you use Claude Code and haven’t installed the plugin yet, run this in a ses
 2. Sign in to Know2 in your browser. Review the requested permissions and choose **Allow**. Start with read access if you just want to explore.
 3. Ask Claude which Know2 account is connected and what it can do.
 
-## Try it with Micron
-
-- **Read** — “Find Micron Technology (MU) in Know2. List the research cards I can read and open the one most relevant to high-bandwidth memory. Tell me if there is no match.”
-- **Plan** — “Create a Know2 project for Micron. Add a section asking how HBM affects capital spending. Show me the estimated cost and stop before starting research.”
-- **Check a claim** — “In my Micron project, find a passage about capital spending. Quote it with the source and date if available. Explain what it establishes and what remains uncertain.”
-
 ## Permissions and costs
 
-**Read** lets Claude view accessible company pages, projects, cards, reports and source excerpts. **Write** lets Claude create projects, add sources, replace project instructions and edit cards. **Spend** lets Claude use Know2 credits, called knowledge beans, for research and report synthesis.
+**Read** lets Claude view accessible company pages, projects, cards, reports and source excerpts, including your own notes and files and those of groups you belong to. **Write** lets Claude save private notes, create projects, add sources, replace project instructions and edit cards. **Spend** lets Claude use Know2 credits, called knowledge beans, for research and report synthesis.
 
 The skill asks for approval after showing a block research estimate. Actual usage can vary. Combining cards into a draft report also uses credits. Review the evidence and any AI-generated conclusions before relying on them. You decide whether to publish on Know2. The plugin provides research assistance and cannot place trades or move funds.
 

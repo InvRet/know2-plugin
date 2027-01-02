@@ -1,7 +1,7 @@
 {
   "name": "know2",
-  "version": "0.2.0",
-  "description": "Research companies with Know2's research agent and cite evidence from filings, earnings calls and your own files.",
+  "version": "0.3.0",
+  "description": "Know2 makes value investing easier by helping you understand the business behind a stock, with company filings and earnings calls updated daily and citations you can trace to the original passage.",
   "author": {
     "name": "Know2",
     "url": "https://www.know2.co"
@@ -9,6 +9,7 @@
   "homepage": "https://www.know2.co/helpcenter/agent-connect",
   "license": "MIT",
   "keywords": [
+    "value investing",
     "investment research",
     "equity research",
     "filings",

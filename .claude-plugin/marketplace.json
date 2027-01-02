@@ -5,13 +5,13 @@
     "url": "https://www.know2.co"
   },
   "metadata": {
-    "description": "Know2 for Claude Code: investment research with evidence."
+    "description": "Know2 makes value investing easier by helping you understand the business behind a stock, with company filings and earnings calls updated daily and citations you can trace to the original passage."
   },
   "plugins": [
     {
       "name": "know2",
       "source": "./plugins/know2",
-      "description": "Research companies with Know2's research agent and cite evidence from filings, calls and your own files.",
+      "description": "Know2 makes value investing easier by helping you understand the business behind a stock, with company filings and earnings calls updated daily and citations you can trace to the original passage.",
       "category": "productivity"
     }
   ]

@@ -1,11 +1,24 @@
 ---
 name: know2-research
-description: Research a company with Know2, review a project or knowledge card, investigate a challenge with new files, trace claims to the original evidence, or synthesize a research report. Use for Know2 investment research in any language, including requests to continue a project, workshop a draft, or run a report autonomously.
+description: Know2 makes value investing easier by helping you understand the business behind a stock. Use for Know2 investment research in any language, including questions about what filings, calls or the user's own notes and group files say, saving a note, and requests to research a company, continue a project, review a knowledge card, check a claim against new files or original sources, workshop a draft, or create a report autonomously.
 ---
 
 # Research with Know2
 
 Use the know2 MCP tools. Converse in the user's language. Write questions, cards and the report in the report language. For a lookup, file search or specific edit, stay within that request.
+
+## Look something up
+
+Most questions need no project and no spending. Every place in Know2 (a company, folder, group, project, library or file) has a `datasource` id. Tools that look things up take it as their one scope. Use ids as returned.
+
+1. **Find the place.** `search_companies` for a company, `search_datasources` for a group, folder, industry or file by name, `list_datasources` to see what there is. `research:me`, `folders:me` and `groups:me` cover everything the user wrote, uploaded or can read as a group member.
+2. **Search it.** `search_research` for what people concluded (cards, reports, the user's own drafts). `search_evidence` for what the sources say. Use the language of the documents and join synonyms with `|`. When `next_cursor` is set, continue or say how much was searched.
+3. **Read before concluding.** `get_card` or `get_report` for a conclusion, `read_evidence(eb_id, before, after)` for a passage. Check who is speaking, about which product and which period. Cite the new `eb_id` when you rely on the wider passage.
+4. **Answer.** Separate reported facts, claims by a party and your own inference. Link each passage with its `url`. Say what is missing. An industry-wide statement is not evidence about one company, and a note that quotes a file is not a second source.
+
+Stay in the place the user named. For "my notes and my group's files", search `research:me`, `folders:me` and `groups:me`, and do not fill a gap with company filings unless you say so. If a place cannot be read, say that.
+
+**Keep a note.** When the user asks, or agrees to your offer, save it with `create_card`: a title, Markdown with `[^n]`, and `sources` by `eb_id`. Keep the user's view apart from what the sources say. It is private. Share its link.
 
 ## Choose how to work
 
@@ -22,7 +35,7 @@ Honor a clear choice already made in the request, conversation or project. An ex
 
 ## 1. Frame or resume the research
 
-1. Check `whoami` for identity, read/write/spend permissions and daily limit. Use `list_projects` and `get_project` to find the project, read memory and inspect existing blocks. For a new project use `search_companies`, optionally `get_company` for the wiki, then `create_project` with the ticker to include company material.
+1. Check `whoami` for identity, read/write/spend permissions and daily limit. Find the project under `projects:me` with `list_datasources`, then use `get_project` to read memory and inspect existing blocks. For a new project use `search_companies`, optionally `get_company` for the wiki, then `create_project` with the ticker to include company material.
 2. Agree on the decision to inform, intended reader, scope, as-of date, report style and outline. Use what the user has already given. Invite an initial view and what might change it. If they have none, start with competing explanations. Do not invent a user view. Make each block a question using `add_block` as needed.
 3. For an existing project, resume the active block with `get_block`. Check prior decisions against the current cards. A `done` phase alone proves no approval. Check `workflow.status` for failures or cancellation. Review any unresolved or changed card before continuing in Guided. Never restart a block or call `finish_block` on a completed one.
 
@@ -30,7 +43,7 @@ Honor a clear choice already made in the request, conversation or project. An ex
 
 - State what this block should establish, what would contradict it and how it follows from previous decisions. Choose 1–5 searchable questions of at most 200 characters each. Include a test of the strongest alternative. Drop questions already answered.
 - In both modes use `estimate_block_cost` and show the estimate in knowledge beans. Obtain spending consent unless an existing authorization covers this work. Then call `start_block_research` with `confirm_cost: true`. Never use a start call as a quote.
-- At `confirm_sources`, read `get_block_sources` (selection, recommendations and summaries). Explain coverage and material gaps. Seek independent or opposing evidence. Use `search_files`, `add_block_sources` and `remove_block_source` before `confirm_block_sources` locks the list. Ask about important tradeoffs or missing user material before locking. Treat web results as leads to verify.
+- At `confirm_sources`, choose the files the questions need, usually 5–20. `get_block_sources` suggests the latest core filings but does not know the questions. For each question run `search_evidence` in every datasource in its `search_in`, and in any other company the question is about, and keep the files whose passages answer it. Seek independent or opposing evidence, including files outside the project such as the user's group material. Explain coverage and material gaps, ask about important tradeoffs or missing user material, then pass exactly those `file_ids` to `confirm_block_sources`, which locks the list. Treat web results as leads to verify.
 - During `plan` or `running`, check `get_block` every minute or two. At `review_card`, read the card, its sources, evidence, unanswered questions and unused findings. Fetch `get_card` by UUID and retain the title, content, citations and `data_hash` for comparison.
 
 ## 3. Walk the researcher through the card
@@ -50,8 +63,8 @@ For example, if Micron describes long-term HBM commitments, show the actual term
 Keep the original card intact. Check the disputed premise against both supporting and conflicting passages. Respond with the **previous claim → proposed wording → evidence and reason → effect on the next question**. Keep the claim if the challenge fails and explain why. Show any changed figures, citations and reservations. Repeat the review and wait again. A challenge is never an instruction to accept.
 
 - Bring user-provided notes into the project with `add_text_source`, a public URL with `add_url_source`, or an authorized local file with `get_upload_link` and its upload command. For a file already uploaded, use its ID. Poll `get_source_status` until indexed. Report failure if indexing fails.
-- After source confirmation, search an added file with named arguments, e.g. `search_evidence(project_id=5, query="volume agreements", file_id=91)` **omitting `block_id`**. A block filter searches only its confirmed sources. No need to reopen or rerun the block.
-- Search in the source language using phrases, figures or regex. Inspect `get_evidence(eb_id)` for the quote and provenance. Use `read_evidence(project_id, eb_id)` for surrounding lines (up to 80 total) and cite the returned new `eb_id` when relying on that context. Uncited search hits expire after seven days. Recheck them on resume.
+- After source confirmation, search an added file by its own datasource, e.g. `search_evidence(query="volume agreements", datasource="file:91")`. A block's datasource holds only its confirmed files. No need to reopen or rerun the block.
+- Search in the source language using phrases, figures or regex. Inspect `read_evidence(eb_id)` for the quote and provenance. Add `before` and `after` for surrounding lines (up to 80 total) and cite the returned new `eb_id` when relying on that context. Uncited search hits expire after seven days. Recheck them on resume.
 
 ## 4. Save the reviewed version and carry the decision forward
 
@@ -91,5 +104,10 @@ Use the user's Know2 site when known. The default links are `https://www.know2.c
 | `blocks_full` | Check active blocks. Never finish a card just to free a slot. |
 | `started`, `not_ready` or an uncertain write result | Read current state before deciding whether to retry. |
 | Sources still gathering | Wait and refresh `get_block_sources`. |
-| `sources_not_confirmed` or `not_expandable` | Search the project without a block filter or try different words. |
-| `RateLimited` | Respect `retry_after`. For daily passage limits, use existing evidence. |
+| `sources_not_confirmed` | Search the project's datasource instead of the block's. |
+| `choose_datasource` | The place is too broad. Pick from the `choices` returned. |
+| `datasource_not_found`, `evidence_not_found` | It does not exist or the user cannot read it. Tell the user. Do not substitute another place. |
+| `not_expandable` | The passage is already as wide as allowed. Search with different words. |
+| `files_not_usable` | Nothing was confirmed. Replace or drop the files named, then confirm again. |
+| `RateLimited` or `TemporarilyUnavailable` | The user is still signed in. Wait for `retry_after`, then retry. |
+| `limited_files`, or 429 from `read_evidence` | That file's passages are used up for today. Use the evidence you have. |
